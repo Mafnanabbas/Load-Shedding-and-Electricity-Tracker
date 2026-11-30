@@ -3,42 +3,333 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log In - PowerTrack</title>
+    <title>Log In | PowerTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-        .auth-box { background: white; padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); width: 100%; max-width: 400px; text-align: center; }
-        .auth-box h2 { color: #2c3e50; margin-bottom: 1.5rem; margin-top: 0; }
-        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
-        .btn { background: #3498db; color: white; border: none; padding: 12px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 90%; margin-top: 10px; }
-        .btn:hover { background: #2980b9; }
-        a { color: #3498db; text-decoration: none; font-size: 0.9rem; display: block; margin-top: 15px; }
-        .register-link { margin-top: 20px; font-size: 0.9rem; color: #666; }
+        :root {
+            --bg-dark: #060b19;
+            --bg-panel: rgba(15, 23, 42, 0.78);
+            --bg-input: rgba(30, 41, 59, 0.75);
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-glow: rgba(56, 189, 248, 0.45);
+            --primary-cyan: #38bdf8;
+            --primary-blue: #2563eb;
+            --primary-blue-hover: #1d4ed8;
+            --crimson-glow: rgba(239, 68, 68, 0.14);
+            --crimson-border: rgba(248, 113, 113, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.18), transparent 38%),
+                radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.12), transparent 38%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .auth-wrapper {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.38);
+            margin-bottom: 0.85rem;
+        }
+
+        .brand-header h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-header p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 0.25rem;
+        }
+
+        .auth-box {
+            background: var(--bg-panel);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 2.25rem 2rem;
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+            transition: border-color 0.25s ease;
+        }
+
+        .auth-box:hover {
+            border-color: var(--border-glow);
+        }
+
+        .auth-box h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            text-align: left;
+        }
+
+        .auth-subtitle {
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .error-list {
+            background: var(--crimson-glow);
+            border: 1px solid var(--crimson-border);
+            color: #fca5a5;
+            list-style: none;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .error-list li + li {
+            margin-top: 0.35rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            margin-bottom: 0.45rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.8rem 2.75rem 0.8rem 0.95rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:focus {
+            border-color: var(--primary-cyan);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary-cyan);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.85rem 1.25rem;
+            margin-top: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-cyan));
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .auth-footer {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .auth-footer a {
+            color: var(--primary-cyan);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .auth-footer a:hover {
+            color: #7dd3fc;
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.84rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--text-main);
+        }
+
+        .mini-footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.78rem;
+        }
     </style>
 </head>
 <body>
 
-    <div class="auth-box">
-        <h2>Welcome Back</h2>
-        {% if messages %}
-            <ul style="color: #e74c3c; list-style-type: none; padding: 0; font-size: 0.9rem; margin-bottom: 15px;">
-                {% for message in messages %}
-                    <li>{{ message }}</li>
-                {% endfor %}
-            </ul>
-        {% endif %}
-        <form method="POST" action="">
-            <!-- Django's mandatory security token for form submissions -->
-            {% csrf_token %}
-            <input type="text" name="username" placeholder="Username or Email" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <button type="submit" class="btn">Log In</button>
-        </form>
-        
-        <div class="register-link">
-            Don't have an account? <a href="{% url 'register' %}" style="display:inline; margin:0;">Register here</a>
+    <div class="auth-wrapper">
+        <div class="brand-header">
+            <div class="brand-logo">⚡</div>
+            <h1>PowerTrack</h1>
+            <p>Smart Grid &amp; Load-Shedding Telemetry</p>
         </div>
-        <a href="{% url 'welcome' %}">← Back to Home</a>
+
+        <div class="auth-box">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Sign in to access your area's live voltage and schedule status.</p>
+
+            {% if messages %}
+                <ul class="error-list">
+                    {% for message in messages %}
+                        <li>⚠️ {{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <form method="POST" action="">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <div class="input-wrapper">
+                        <input id="username" type="text" name="username" placeholder="Enter your username" autocomplete="username" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()" aria-label="Toggle password visibility">SHOW</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Log In to Command Center →</button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="{% url 'register' %}">Create an account</a>
+                <br>
+                <a href="{% url 'welcome' %}" class="back-link">← Back to Home</a>
+            </div>
+        </div>
+
+        <div class="mini-footer">
+            PowerTrack • CMPE-311L Software Engineering Lab
+        </div>
     </div>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const btn = document.querySelector('.toggle-password');
+            if (input.type === 'password') {
+                input.type = 'text';
+                btn.textContent = 'HIDE';
+            } else {
+                input.type = 'password';
+                btn.textContent = 'SHOW';
+            }
+        }
+    </script>
 
 </body>
 </html>
