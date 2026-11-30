@@ -3,68 +3,286 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PowerTrack | Load Shedding & Electricity Tracker</title>
+    <title>PowerTrack | Load Shedding &amp; Electricity Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        /* Base Styles & Reset */
         :root {
-            --primary: #0f172a;
-            --secondary: #2563eb;
-            --secondary-hover: #1d4ed8;
-            --accent: #e11d48;
-            --accent-hover: #be123c;
-            --text-main: #334155;
-            --text-light: #64748b;
-            --bg-light: #f8fafc;
-            --white: #ffffff;
+            --bg-dark: #060b19;
+            --bg-panel: rgba(15, 23, 42, 0.76);
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-glow: rgba(56, 189, 248, 0.45);
+            --primary-cyan: #38bdf8;
+            --primary-blue: #2563eb;
+            --accent-rose: #e11d48;
+            --emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
         }
-        
-        body { font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; display: flex; flex-direction: column; min-height: 100vh; }
-        h1, h2, h3 { color: var(--primary); margin-top: 0; }
-        
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(37, 99, 235, 0.18), transparent 38%),
+                radial-gradient(circle at 82% 75%, rgba(56, 189, 248, 0.12), transparent 38%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
         /* Navigation */
-        header { background: var(--primary); color: var(--white); padding: 1.2rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
-        /* FIXED: Explicitly forced the header h1 to be white to override the global h1 dark color */
-        header h1 { color: var(--white); margin: 0; font-size: 1.75rem; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
-        .nav-links a { text-decoration: none; padding: 0.6rem 1.2rem; margin-left: 15px; border-radius: 6px; font-weight: 600; transition: all 0.3s ease; font-size: 0.95rem; }
-        .btn-login { color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
-        .btn-login:hover { background: rgba(255,255,255,0.1); }
-        .btn-register { background: var(--accent); color: var(--white); border: 1px solid var(--accent); }
-        .btn-register:hover { background: var(--accent-hover); }
-        
+        header {
+            background: rgba(6, 11, 25, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        header h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            padding: 0.55rem 1.15rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+        }
+
+        .btn-login {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-login:hover {
+            border-color: var(--primary-cyan);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, var(--accent-rose), #fb7185);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(225, 29, 72, 0.35);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(225, 29, 72, 0.5);
+        }
+
         /* Hero Section */
-        .hero { text-align: center; padding: 6rem 2rem; background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%); border-bottom: 1px solid #e2e8f0; }
-        .hero h2 { font-size: 3rem; margin-bottom: 1.5rem; letter-spacing: -1px; line-height: 1.2; }
-        .hero p { font-size: 1.25rem; color: var(--text-light); max-width: 700px; margin: 0 auto 2.5rem auto; }
-        .hero .cta-btn { padding: 0.875rem 2.5rem; background: var(--secondary); color: var(--white); text-decoration: none; font-size: 1.1rem; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); transition: background 0.3s ease; display: inline-block; }
-        .hero .cta-btn:hover { background: var(--secondary-hover); transform: translateY(-2px); }
-        
+        .hero {
+            text-align: center;
+            padding: 5.5rem 2rem 4.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: #34d399;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            line-height: 1.15;
+            margin-bottom: 1.25rem;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 2.25rem;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.9rem 2.2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-cyan));
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            box-shadow: 0 6px 24px rgba(37, 99, 235, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(56, 189, 248, 0.5);
+        }
+
         /* Features Section */
-        .features-wrapper { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; flex: 1; }
-        .section-title { text-align: center; margin-bottom: 3rem; font-size: 2.25rem; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-        .card { background: var(--white); padding: 2.5rem 2rem; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025); text-align: left; transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid #f1f5f9; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
-        .card h3 { font-size: 1.25rem; margin-bottom: 1rem; border-bottom: 2px solid var(--secondary); padding-bottom: 0.5rem; display: inline-block; }
-        .card p { color: var(--text-light); font-size: 0.95rem; margin: 0; }
-        
+        .features-wrapper {
+            max-width: 1240px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 5% 5rem;
+            flex: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-subtle);
+            padding: 2rem 1.75rem;
+            border-radius: 16px;
+            text-align: left;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-glow);
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.65rem;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
         /* Footer */
-        footer { background: var(--primary); color: #94a3b8; text-align: center; padding: 3rem 2rem; margin-top: auto; border-top: 4px solid var(--secondary); }
-        footer p { margin: 0.5rem 0; font-size: 0.95rem; }
-        footer .highlight { color: var(--white); font-weight: 600; }
-        
-        /* Responsive */
-        @media(max-width: 768px) {
-            .hero h2 { font-size: 2.25rem; }
-            header { flex-direction: column; gap: 15px; }
-            .nav-links { display: flex; width: 100%; justify-content: center; }
-            .nav-links a { margin: 0 5px; }
+        footer {
+            background: rgba(6, 11, 25, 0.9);
+            border-top: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 2.25rem 5%;
+            margin-top: auto;
+            font-size: 0.88rem;
+        }
+
+        footer p {
+            margin: 0.35rem 0;
+        }
+
+        footer .highlight {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.15rem;
+            }
+            header {
+                flex-direction: column;
+                gap: 0.9rem;
+            }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>⚡ PowerTrack</h1>
+        <div class="brand">
+            <div class="brand-icon">⚡</div>
+            <h1>PowerTrack</h1>
+        </div>
         <div class="nav-links">
             <a href="{% url 'login' %}" class="btn-login">Log In</a>
             <a href="{% url 'register' %}" class="btn-register">Register</a>
@@ -72,27 +290,32 @@
     </header>
 
     <section class="hero">
+        <div class="hero-badge">● SMART GRID &amp; VOLTAGE TELEMETRY</div>
         <h2>Intelligent Grid Monitoring for Your Community</h2>
         <p>Your centralized platform for real-time load-shedding schedules, power quality monitoring, and proactive anomaly alerts. Plan your day and protect your appliances.</p>
-        <a href="{% url 'login' %}" class="cta-btn">Check Area Status</a>
+        <a href="{% url 'login' %}" class="cta-btn">Check Area Status →</a>
     </section>
 
     <div class="features-wrapper">
         <h2 class="section-title">System Capabilities</h2>
         <section class="features">
             <div class="card">
+                <div class="card-icon">🗓️</div>
                 <h3>Area-Wise Schedules</h3>
                 <p>Access accurate, updated load-shedding timings tailored specifically to your neighborhood's substation and grid.</p>
             </div>
             <div class="card">
-                <h3>Voltage & Phase Alerts</h3>
+                <div class="card-icon">⚡</div>
+                <h3>Voltage &amp; Phase Alerts</h3>
                 <p>Receive instant notifications for over-voltage, under-voltage, and dangerous phase shifts to proactively disconnect sensitive electronics.</p>
             </div>
             <div class="card">
+                <div class="card-icon">📡</div>
                 <h3>Live Outage Reporting</h3>
                 <p>View current electricity statuses and submit crowdsourced outage reports across the city in real-time to keep the community informed.</p>
             </div>
             <div class="card">
+                <div class="card-icon">📊</div>
                 <h3>Historical Analytics</h3>
                 <p>Generate comprehensive graphical reports on total outage durations, voltage fluctuations, and long-term electricity availability.</p>
             </div>
@@ -101,7 +324,6 @@
 
     <footer>
         <p>Project: <span class="highlight">Load Shedding and Electricity Tracker</span></p>
-        <!-- Retained developer credits for your specific SE project team -->
         <p>Developed by <span class="highlight">Afnan, Naveera, and Eman</span></p>
         <p>Course: <span class="highlight">Software Engineering Lab (CMPE-311L)</span></p>
     </footer>

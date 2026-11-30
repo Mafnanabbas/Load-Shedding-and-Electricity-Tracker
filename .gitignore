@@ -1,2 +1,5 @@
 .env
-seed.sql
+seed.sql__pycache__/
+*.pyc
+.idea/
+db.sqlite3
